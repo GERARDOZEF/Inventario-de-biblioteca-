@@ -1,0 +1,97 @@
+﻿@using WebBiblioteca.Models
+@model List<E_Libro>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+
+    <title>Biblioteca</title>
+    <!-- boostrap  -->
+    <script src="~/Scripts/bootstrap.js"></script>
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div class="container mt-4">
+
+        <h2>Lista de Libros</h2>
+
+
+        <a href="/Prestamo/Index"
+           class="btn btn-primary mb-3">
+            Prestamo
+        </a>
+
+        <a href="/Devolucion/Index"
+           class="btn btn-success mb-3">
+            Devolucion
+        </a>
+
+        <a href="/Biblioteca/Agregar"
+           class="btn btn-dark mb-3 float-end">
+            Nuevo Libro
+        </a>
+
+        <table class="table table-bordered">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Codigo</th>
+                    <th>Titulo</th>
+                    <th>Autor</th>
+                    <th>Genero</th>
+                    <th>Copias</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var libro in Model)
+                {
+                    <tr>
+
+                        <td>@libro.Codigo</td>
+
+                        <td>@libro.Titulo</td>
+
+                        <td>@libro.Autor</td>
+
+                        <td>@libro.Genero</td>
+
+                        <td>@libro.CopiasDisponibles</td>
+
+                        <td>
+
+                            <a href="/Biblioteca/Editar?codigo=@libro.Codigo"
+                               class="btn btn-warning">
+                                Editar
+                            </a>
+
+                            <a href="/Biblioteca/Eliminar?codigo=@libro.Codigo"
+                               class="btn btn-danger">
+                                Eliminar
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

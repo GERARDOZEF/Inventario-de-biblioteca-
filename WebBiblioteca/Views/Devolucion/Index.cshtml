@@ -1,0 +1,128 @@
+﻿@using WebBiblioteca.Models
+@model List<E_Libro>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <!-- boostrap  -->
+    <script src="~/Scripts/bootstrap.js"></script>
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+
+    <title>Devolucion</title>
+
+    <script src="~/Scripts/bootstrap.js"></script>
+
+    <link href="~/Content/bootstrap.css"
+          rel="stylesheet" />
+
+</head>
+
+<body>
+
+    <div class="container mt-4">
+
+        <h1>Devolución de Libros</h1>
+
+        <a href="/Prestamo/Index"
+           class="btn btn-primary">
+            Prestamo
+        </a>
+
+        <a href="/Biblioteca/Index"
+           class="btn btn-success">
+            Biblioteca
+        </a>
+
+        <br />
+        <br />
+
+        <table class="table table-bordered">
+
+            <thead class="table-info">
+
+                <tr>
+
+                    <th>Codigo</th>
+                    <th>Titulo</th>
+                    <th>Autor</th>
+                    <th>Genero</th>
+                    <th>Copias Disponibles</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var libro in Model)
+                {
+                    <tr>
+
+                        <td>@libro.Codigo</td>
+
+                        <td>@libro.Titulo</td>
+
+                        <td>@libro.Autor</td>
+
+                        <td>@libro.Genero</td>
+
+                        <td>@libro.CopiasDisponibles</td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+        <h2>Devolver Libro</h2>
+
+        <form action="/Devolucion/Index"
+              method="post">
+
+            <label>
+                Codigo del libro
+            </label>
+
+            <input type="number"
+                   name="codigo"
+                   class="form-control" />
+
+            <br />
+
+            <label>
+                Cantidad a devolver
+            </label>
+
+            <input type="number"
+                   name="cantidad"
+                   class="form-control" />
+
+            <br />
+
+            <button class="btn btn-dark">
+                Devolver
+            </button>
+
+        </form>
+
+        <br />
+
+        @if (ViewBag.Mensaje != null)
+        {
+            <div class="alert alert-success">
+
+                @ViewBag.Mensaje
+
+            </div>
+        }
+
+    </div>
+
+</body>
+</html>

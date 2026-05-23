@@ -1,0 +1,83 @@
+﻿@model WebBiblioteca.Models.E_Libro
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+
+    <title>Agregar Libro</title>
+
+    <!-- boostrap  -->
+    <script src="~/Scripts/bootstrap.js"></script>
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div class="container mt-4">
+
+        <h2>Agregar Libro</h2>
+
+        <form action="/Biblioteca/Agregar"
+              method="post">
+
+            <div class="mb-3">
+
+                <label>Titulo</label>
+
+                <input type="text"
+                       name="Titulo"
+                       class="form-control" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Autor</label>
+
+                <input type="text"
+                       name="Autor"
+                       class="form-control" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Genero</label>
+
+                <input type="text"
+                       name="Genero"
+                       class="form-control" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Copias Disponibles</label>
+
+                <input type="number"
+                       name="CopiasDisponibles"
+                       class="form-control" />
+
+            </div>
+
+            <button class="btn btn-primary">
+                Guardar
+            </button>
+
+            <a href="/Biblioteca/Index"
+               class="btn btn-danger">
+                Volver
+            </a>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

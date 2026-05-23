@@ -1,0 +1,85 @@
+﻿@model WebBiblioteca.Models.E_Libro
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+
+    <title>Editar</title>
+    <!-- boostrap  -->
+    <script src="~/Scripts/bootstrap.js"></script>
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div class="container mt-4">
+
+        <h2>Editar Libro</h2>
+
+        <form action="/Biblioteca/Editar"
+              method="post">
+
+            <input type="hidden"
+                   name="Codigo"
+                   value="@Model.Codigo" />
+
+            <div class="mb-3">
+
+                <label>Titulo</label>
+
+                <input type="text"
+                       name="Titulo"
+                       value="@Model.Titulo"
+                       class="form-control" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Autor</label>
+
+                <input type="text"
+                       name="Autor"
+                       value="@Model.Autor"
+                       class="form-control" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Genero</label>
+
+                <input type="text"
+                       name="Genero"
+                       value="@Model.Genero"
+                       class="form-control" />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Copias</label>
+
+                <input type="number"
+                       name="CopiasDisponibles"
+                       value="@Model.CopiasDisponibles"
+                       class="form-control" />
+
+            </div>
+
+            <button class="btn btn-primary">
+                Guardar Cambios
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
